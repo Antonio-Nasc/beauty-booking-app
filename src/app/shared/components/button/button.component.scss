@@ -1,0 +1,45 @@
+﻿.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.app-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app-button--primary {
+  background: linear-gradient(140deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+
+.app-button--secondary {
+  background: var(--surface-strong);
+  color: var(--text);
+  border-color: var(--surface-border);
+}
+
+.app-button--danger {
+  background: #be123c;
+  color: #fff;
+}
+
+.app-button--ghost {
+  background: transparent;
+  border-color: var(--surface-border);
+  color: var(--muted);
+}
+
+.app-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}

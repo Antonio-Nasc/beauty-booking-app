@@ -1,0 +1,85 @@
+﻿.professionals-page {
+  display: grid;
+  gap: 16px;
+}
+
+.professionals-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.professionals-page__header h2 {
+  margin: 0;
+}
+
+.professionals-page__header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.professionals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.professional-card {
+  display: grid;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.professional-card header h3 {
+  margin: 0;
+}
+
+.professional-card header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.professional-card__bio {
+  margin: 0;
+  color: var(--text);
+}
+
+.professional-card__specialties {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.professional-card__slots h4 {
+  margin: 0 0 8px;
+}
+
+.slots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slot {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}

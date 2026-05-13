@@ -1,0 +1,65 @@
+﻿<section class="booking-form">
+  <header>
+    <h3>{{ isEditing ? 'Editar agendamento' : 'Novo agendamento' }}</h3>
+    <p>Preencha os dados da cliente e do serviço.</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="booking-form__grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome da cliente</mat-label>
+        <input matInput formControlName="clientName" placeholder="Ex.: Mariana Alves" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Telefone</mat-label>
+        <input matInput formControlName="clientPhone" placeholder="(85) 99999-0000" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Profissional</mat-label>
+        <mat-select formControlName="professionalId">
+          <mat-option value="">Selecione</mat-option>
+          <mat-option *ngFor="let professional of professionals" [value]="professional.id">
+            {{ professional.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Serviço</mat-label>
+        <mat-select formControlName="serviceCode">
+          <mat-option value="">Selecione</mat-option>
+          <mat-option *ngFor="let service of serviceCatalog" [value]="service.code">
+            {{ service.name }} ({{ service.durationMinutes }} min)
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Data</mat-label>
+        <input matInput type="date" formControlName="date" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Horário</mat-label>
+        <input matInput type="time" formControlName="time" />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Observações</mat-label>
+      <textarea matInput rows="3" formControlName="notes" placeholder="Preferências da cliente"></textarea>
+    </mat-form-field>
+
+    <div class="booking-form__actions">
+      <button mat-flat-button color="primary" type="submit">
+        {{ isEditing ? 'Salvar alterações' : 'Criar agendamento' }}
+      </button>
+
+      <button mat-button type="button" *ngIf="isEditing" (click)="cancelEdition()">
+        Cancelar edição
+      </button>
+    </div>
+  </form>
+</section>

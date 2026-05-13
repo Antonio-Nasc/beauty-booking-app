@@ -1,0 +1,26 @@
+﻿.app-input {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  color: var(--muted);
+}
+
+.app-input span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.app-input input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 14px;
+}
+
+.app-input input:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary) 48%, transparent);
+  outline-offset: 1px;
+}

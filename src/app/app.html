@@ -1,0 +1,33 @@
+﻿<div class="shell">
+  <header class="shell__header">
+    <div class="brand">
+      <div class="brand__mark">BB</div>
+      <div>
+        <p class="brand__eyebrow">BeautyBookingApp</p>
+        <h1>Agenda inteligente para beleza</h1>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/bookings" routerLinkActive="active">Agendamentos</a>
+      <a routerLink="/professionals" routerLinkActive="active">Profissionais</a>
+    </nav>
+
+    <div class="shell__actions">
+      <button mat-stroked-button type="button" class="theme-toggle" (click)="toggleTheme()">
+        <mat-icon>{{ (darkMode$ | async) ? 'dark_mode' : 'light_mode' }}</mat-icon>
+        {{ (darkMode$ | async) ? 'Modo claro' : 'Modo escuro' }}
+      </button>
+
+      <div class="user-chip" *ngIf="user$ | async as user">
+        <mat-icon>person</mat-icon>
+        <span>{{ user.name }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell__content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

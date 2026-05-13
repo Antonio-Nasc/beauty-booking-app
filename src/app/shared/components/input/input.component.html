@@ -1,0 +1,11 @@
+﻿<label class="app-input" [attr.for]="id">
+  <span>{{ label }}</span>
+  <input
+    [id]="id"
+    [attr.type]="type"
+    [placeholder]="placeholder"
+    [required]="required"
+    [value]="value"
+    (input)="onInput($any($event.target).value)"
+  />
+</label>

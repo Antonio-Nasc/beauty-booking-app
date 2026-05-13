@@ -1,0 +1,8 @@
+﻿<article class="toast toast--{{ data.type }}" role="status" aria-live="polite">
+  <div>
+    <p class="toast__title" *ngIf="data.title">{{ data.title }}</p>
+    <p class="toast__message">{{ data.message }}</p>
+  </div>
+
+  <button mat-icon-button type="button" aria-label="Fechar notificação" (click)="dismiss()">×</button>
+</article>

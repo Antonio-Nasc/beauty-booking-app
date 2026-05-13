@@ -1,0 +1,65 @@
+﻿<section class="bookings-page">
+  <header class="bookings-page__header">
+    <div>
+      <h2>Gestão de agendamentos</h2>
+      <p>Filtre, crie e edite atendimentos em tempo real.</p>
+    </div>
+
+    <button mat-stroked-button type="button" (click)="clearFilters()">Limpar filtros</button>
+  </header>
+
+  <form class="filters" [formGroup]="filterForm" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Profissional</mat-label>
+      <mat-select formControlName="professionalId">
+        <mat-option value="">Todos</mat-option>
+        <mat-option *ngFor="let professional of professionals$ | async" [value]="professional.id">
+          {{ professional.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Serviço</mat-label>
+      <mat-select formControlName="serviceCode">
+        <mat-option value="">Todos</mat-option>
+        <mat-option *ngFor="let service of serviceCatalog" [value]="service.code">
+          {{ service.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data</mat-label>
+      <input matInput type="date" formControlName="date" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="scheduled">Agendado</mat-option>
+        <mat-option value="confirmed">Confirmado</mat-option>
+        <mat-option value="completed">Concluído</mat-option>
+        <mat-option value="cancelled">Cancelado</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+
+  <div class="bookings-page__content">
+    <app-booking-list
+      [bookings]="bookings$ | async"
+      [loading]="(loading$ | async) ?? false"
+      (editRequested)="editBooking($event)"
+      (cancelRequested)="cancelBooking($event)"
+      (deleteRequested)="deleteBooking($event)"
+    ></app-booking-list>
+
+    <app-booking-form
+      [professionals]="professionals$ | async"
+      [bookingToEdit]="editingBooking"
+      (bookingSubmitted)="onBookingSubmitted($event)"
+      (editingCancelled)="cancelEditMode()"
+    ></app-booking-form>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+﻿.booking-list {
+  display: grid;
+  gap: 14px;
+}
+
+.booking-list__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booking-list__header h3,
+.booking-list__header p {
+  margin: 0;
+}
+
+.booking-list__header p {
+  color: var(--muted);
+}
+
+.booking-list__items {
+  display: grid;
+  gap: 12px;
+}
+
+.booking-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+}
+
+.booking-card h4 {
+  margin: 4px 0;
+}
+
+.booking-card__service,
+.booking-card__meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.booking-card__status {
+  display: inline-flex;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.booking-card__status--scheduled {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.booking-card__status--confirmed {
+  border-color: #0891b2;
+  color: #0891b2;
+}
+
+.booking-card__status--completed {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.booking-card__status--cancelled {
+  border-color: #be123c;
+  color: #be123c;
+}
+
+.booking-card__actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.booking-list__empty,
+.booking-list__loading {
+  margin: 8px 0;
+  color: var(--muted);
+}

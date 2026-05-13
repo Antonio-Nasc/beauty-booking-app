@@ -1,0 +1,5 @@
+﻿<section class="booking-id-page">
+  <a mat-stroked-button routerLink="/bookings">Voltar para lista</a>
+
+  <app-booking-detail [booking]="(booking$ | async) ?? null"></app-booking-detail>
+</section>

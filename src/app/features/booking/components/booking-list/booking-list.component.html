@@ -1,0 +1,35 @@
+﻿<section class="booking-list">
+  <header class="booking-list__header">
+    <h3>Agendamentos</h3>
+    <p>{{ bookings?.length ?? 0 }} registros</p>
+  </header>
+
+  <div class="booking-list__loading" *ngIf="loading">Carregando agenda...</div>
+
+  <div class="booking-list__items" *ngIf="!loading">
+    <article class="booking-card" *ngFor="let booking of bookings; trackBy: trackById">
+      <div>
+        <p class="booking-card__service">{{ booking.serviceCode | titlecase }}</p>
+        <h4>{{ booking.clientName }}</h4>
+        <p class="booking-card__meta">
+          {{ booking.professionalName }} | {{ booking.date | dateLabel }} às {{ booking.time }}
+        </p>
+        <span class="booking-card__status booking-card__status--{{ booking.status }}">
+          {{ booking.status | bookingStatusLabel }}
+        </span>
+      </div>
+
+      <div class="booking-card__actions">
+        <button mat-button type="button" color="primary" (click)="editRequested.emit(booking)">Editar</button>
+        <a mat-button color="primary" [routerLink]="['/bookings', booking.id]">Detalhes</a>
+        <button mat-button type="button" color="warn" (click)="cancelRequested.emit(booking)">Cancelar</button>
+        <button mat-button type="button" (click)="deleteRequested.emit(booking)">Excluir</button>
+      </div>
+    </article>
+
+    <p class="booking-list__empty" *ngIf="(bookings?.length ?? 0) === 0">
+      Nenhum agendamento encontrado para os filtros selecionados.
+    </p>
+  </div>
+</section>
+

@@ -1,0 +1,34 @@
+﻿<section class="booking-detail" *ngIf="booking; else emptyState">
+  <header>
+    <h3>{{ booking.clientName }}</h3>
+    <span class="status status--{{ booking.status }}">{{ booking.status | bookingStatusLabel }}</span>
+  </header>
+
+  <dl>
+    <div>
+      <dt>Serviço</dt>
+      <dd>{{ serviceName }}</dd>
+    </div>
+    <div>
+      <dt>Profissional</dt>
+      <dd>{{ booking.professionalName }}</dd>
+    </div>
+    <div>
+      <dt>Data e horário</dt>
+      <dd>{{ booking.date | dateLabel }} às {{ booking.time }}</dd>
+    </div>
+    <div>
+      <dt>Telefone</dt>
+      <dd>{{ booking.clientPhone }}</dd>
+    </div>
+    <div>
+      <dt>Observações</dt>
+      <dd>{{ booking.notes || 'Sem observações' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<ng-template #emptyState>
+  <p class="empty">Nenhum agendamento selecionado.</p>
+</ng-template>
+
