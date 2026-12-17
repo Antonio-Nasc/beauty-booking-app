@@ -1,5 +1,5 @@
 ﻿import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { BehaviorSubject, map } from 'rxjs';
 import { User, UserRole } from '../models/user.model';
 
 const STORAGE_KEY = 'beauty-booking-user';

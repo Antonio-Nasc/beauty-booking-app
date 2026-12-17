@@ -1,55 +1,54 @@
-﻿<section class="dashboard" *ngIf="stats$ | async as stats">
-  <div class="dashboard__cards">
-    <article class="kpi-card">
-      <p>Total de agendamentos</p>
-      <strong>{{ stats.totalBookings }}</strong>
-    </article>
-
-    <article class="kpi-card">
-      <p>Ativos</p>
-      <strong>{{ stats.activeBookings }}</strong>
-    </article>
-
-    <article class="kpi-card">
-      <p>Cancelados</p>
-      <strong>{{ stats.cancelledBookings }}</strong>
-    </article>
-
-    <article class="kpi-card">
-      <p>Concluídos</p>
-      <strong>{{ stats.completedBookings }}</strong>
-    </article>
-  </div>
-
-  <div class="dashboard__grid">
-    <article class="panel">
-      <header>
-        <h3>Serviços mais solicitados</h3>
-      </header>
-
-      <ul class="demand-list">
-        <li *ngFor="let point of stats.serviceDemand">
-          <span>{{ serviceName(point.serviceCode) }}</span>
-          <strong>{{ point.total }}</strong>
-        </li>
-      </ul>
-    </article>
-
-    <article class="panel">
-      <header>
-        <h3>Ocupação semanal</h3>
-        <p>Exemplo de gráfico com base na capacidade x ocupação.</p>
-      </header>
-
-      <div class="occupancy-chart" role="img" aria-label="Gráfico de ocupação semanal">
-        <div class="bar" *ngFor="let point of stats.weeklyOccupancy">
-          <div class="bar__track">
-            <span class="bar__fill" [style.height.%]="point.occupancy"></span>
-          </div>
-          <strong>{{ point.occupancy }}%</strong>
-          <span>{{ point.dayLabel }}</span>
+﻿@if (stats$ | async; as stats) {
+  <section class="dashboard">
+    <div class="dashboard__cards">
+      <article class="kpi-card">
+        <p>Total de agendamentos</p>
+        <strong>{{ stats.totalBookings }}</strong>
+      </article>
+      <article class="kpi-card">
+        <p>Ativos</p>
+        <strong>{{ stats.activeBookings }}</strong>
+      </article>
+      <article class="kpi-card">
+        <p>Cancelados</p>
+        <strong>{{ stats.cancelledBookings }}</strong>
+      </article>
+      <article class="kpi-card">
+        <p>Concluídos</p>
+        <strong>{{ stats.completedBookings }}</strong>
+      </article>
+    </div>
+    <div class="dashboard__grid">
+      <article class="panel">
+        <header>
+          <h3>Serviços mais solicitados</h3>
+        </header>
+        <ul class="demand-list">
+          @for (point of stats.serviceDemand; track point) {
+            <li>
+              <span>{{ serviceName(point.serviceCode) }}</span>
+              <strong>{{ point.total }}</strong>
+            </li>
+          }
+        </ul>
+      </article>
+      <article class="panel">
+        <header>
+          <h3>Ocupação semanal</h3>
+          <p>Exemplo de gráfico com base na capacidade x ocupação.</p>
+        </header>
+        <div class="occupancy-chart" role="img" aria-label="Gráfico de ocupação semanal">
+          @for (point of stats.weeklyOccupancy; track point) {
+            <div class="bar">
+              <div class="bar__track">
+                <span class="bar__fill" [style.height.%]="point.occupancy"></span>
+              </div>
+              <strong>{{ point.occupancy }}%</strong>
+              <span>{{ point.dayLabel }}</span>
+            </div>
+          }
         </div>
-      </div>
-    </article>
-  </div>
-</section>
+      </article>
+    </div>
+  </section>
+}

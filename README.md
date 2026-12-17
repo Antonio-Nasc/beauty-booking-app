@@ -1,4 +1,4 @@
-﻿# BeautyBookingApp
+# BeautyBookingApp
 
 Portfolio-ready Angular application for beauty service scheduling, built for manicure, pedicure, and eyebrow appointments.
 

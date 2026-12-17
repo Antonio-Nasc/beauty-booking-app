@@ -11,30 +11,36 @@
     </mat-form-field>
   </header>
 
-  <div class="professionals-grid" *ngIf="viewModel$ | async as professionals">
-    <article class="professional-card" *ngFor="let professional of professionals">
-      <header>
-        <h3>{{ professional.name }}</h3>
-        <p>{{ professional.experienceYears }} anos de experiência</p>
-      </header>
-
-      <p class="professional-card__bio">{{ professional.bio }}</p>
-
-      <div class="professional-card__specialties">
-        <span class="chip" *ngFor="let specialty of professional.specialties">
-          {{ serviceName(specialty) }}
-        </span>
-      </div>
-
-      <div class="professional-card__slots">
-        <h4>Horários disponíveis</h4>
-        <div class="slots" *ngIf="professional.availableSlots.length > 0; else noSlots">
-          <span class="slot" *ngFor="let slot of professional.availableSlots">{{ slot }}</span>
-        </div>
-        <ng-template #noSlots>
-          <p class="empty">Sem disponibilidade para esta data.</p>
-        </ng-template>
-      </div>
-    </article>
-  </div>
+  @if (viewModel$ | async; as professionals) {
+    <div class="professionals-grid">
+      @for (professional of professionals; track professional) {
+        <article class="professional-card">
+          <header>
+            <h3>{{ professional.name }}</h3>
+            <p>{{ professional.experienceYears }} anos de experiência</p>
+          </header>
+          <p class="professional-card__bio">{{ professional.bio }}</p>
+          <div class="professional-card__specialties">
+            @for (specialty of professional.specialties; track specialty) {
+              <span class="chip">
+                {{ serviceName(specialty) }}
+              </span>
+            }
+          </div>
+          <div class="professional-card__slots">
+            <h4>Horários disponíveis</h4>
+            @if (professional.availableSlots.length > 0) {
+              <div class="slots">
+                @for (slot of professional.availableSlots; track slot) {
+                  <span class="slot">{{ slot }}</span>
+                }
+              </div>
+            } @else {
+              <p class="empty">Sem disponibilidade para esta data.</p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
 </section>

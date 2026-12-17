@@ -16,7 +16,7 @@ module.exports = [
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        project: ['./tsconfig.json'],
+        project: ['./tsconfig.app.json', './tsconfig.spec.json'],
         tsconfigRootDir: __dirname,
         sourceType: 'module'
       }
@@ -46,6 +46,9 @@ module.exports = [
           style: 'camelCase'
         }
       ],
+      // O projeto usa NgModules e injeção por construtor de propósito
+      '@angular-eslint/prefer-standalone': 'off',
+      '@angular-eslint/prefer-inject': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
       'prettier/prettier': 'warn'
     }

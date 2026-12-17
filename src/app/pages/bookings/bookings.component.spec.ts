@@ -1,7 +1,6 @@
 ﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { BookingService } from '../../features/booking/services/booking.service';
-import { BookingFilters } from '../../features/booking/models/booking.model';
 import { BookingsModule } from './bookings.module';
 import { NotificationService } from '../../core/services/notification.service';
 import { ProfessionalService } from '../../features/services/professional.service';
@@ -19,7 +18,7 @@ describe('BookingsComponent', () => {
           provide: BookingService,
           useValue: {
             isReady$: of(true),
-            getBookingsByFilters: (_filters$: unknown) => of([]),
+            getBookingsByFilters: () => of([]),
             createBooking: () => of({}),
             updateBooking: () => of(undefined),
             cancelBooking: () => of(undefined),

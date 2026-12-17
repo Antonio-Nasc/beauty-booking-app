@@ -9,7 +9,9 @@
     </div>
 
     <nav class="nav" aria-label="Principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Dashboard</a
+      >
       <a routerLink="/bookings" routerLinkActive="active">Agendamentos</a>
       <a routerLink="/professionals" routerLinkActive="active">Profissionais</a>
     </nav>
@@ -20,10 +22,12 @@
         {{ (darkMode$ | async) ? 'Modo claro' : 'Modo escuro' }}
       </button>
 
-      <div class="user-chip" *ngIf="user$ | async as user">
-        <mat-icon>person</mat-icon>
-        <span>{{ user.name }}</span>
-      </div>
+      @if (user$ | async; as user) {
+        <div class="user-chip">
+          <mat-icon>person</mat-icon>
+          <span>{{ user.name }}</span>
+        </div>
+      }
     </div>
   </header>
 

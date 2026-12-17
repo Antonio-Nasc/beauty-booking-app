@@ -13,9 +13,11 @@
       <mat-label>Profissional</mat-label>
       <mat-select formControlName="professionalId">
         <mat-option value="">Todos</mat-option>
-        <mat-option *ngFor="let professional of professionals$ | async" [value]="professional.id">
-          {{ professional.name }}
-        </mat-option>
+        @for (professional of professionals$ | async; track professional) {
+          <mat-option [value]="professional.id">
+            {{ professional.name }}
+          </mat-option>
+        }
       </mat-select>
     </mat-form-field>
 
@@ -23,9 +25,11 @@
       <mat-label>Serviço</mat-label>
       <mat-select formControlName="serviceCode">
         <mat-option value="">Todos</mat-option>
-        <mat-option *ngFor="let service of serviceCatalog" [value]="service.code">
-          {{ service.name }}
-        </mat-option>
+        @for (service of serviceCatalog; track service) {
+          <mat-option [value]="service.code">
+            {{ service.name }}
+          </mat-option>
+        }
       </mat-select>
     </mat-form-field>
 
